@@ -2,15 +2,15 @@
 
 **Data:** 03 de Maio de 2026  
 **Empresa:** Abstergo Industries  
-**Responsável:** Guilherme
+**Responsável:** Guilherme Santos
 
 ---
 
 ## Introdução
 
-Este relatório apresenta o processo de implementação de ferramentas na empresa **Abstergo Industries**, realizado por **Guilherme**. O objetivo do projeto foi elencar 3 serviços AWS, com a finalidade de realizar diminuição de custos imediatos.
+Este relatório apresenta o processo de implementação de ferramentas na empresa Abstergo Industries, realizado por Guilherme Santos. O objetivo deste projeto é elencar 3 serviços AWS, com a finalidade de realizar diminuição de custos imediatos.
 
-A Abstergo Industries é uma empresa do ramo farmacêutico que busca modernizar sua infraestrutura tecnológica, migrando processos tradicionais para a nuvem AWS. A adoção de serviços em nuvem permitirá maior escalabilidade, segurança e, principalmente, redução significativa nos custos operacionais.
+A Abstergo Industries é uma empresa do ramo farmacêutico que busca modernizar sua infraestrutura tecnológica, migrando processos tradicionais para AWS. A adoção de serviços em nuvem permitirá maior escalabilidade, segurança e principalmente redução significativa nos custos operacionais.
 
 ---
 
@@ -21,13 +21,13 @@ O projeto de implementação de ferramentas foi dividido em 3 etapas, cada uma c
 ### Etapa 1: Amazon EC2 (Elastic Compute Cloud)
 
 - **Nome da ferramenta:** Amazon EC2
-- **Foco da ferramenta:** Hospedagem da plataforma virtual da farmácia e do sistema de gestão de estoque/vendas.
+- **Foco da ferramenta:** Hospedagem da plataforma virtual da farmácia e do sistema de gestão de estoque e vendas.
 - **Descrição de caso de uso:**  
-  A Abstergo Industries mantinha servidores físicos próprios (on-premises) para hospedar seu sistema de gestão de estoque, controle de vendas e a plataforma de e-commerce da farmácia. Esses servidores geravam custos elevados com manutenção de hardware, energia elétrica, refrigeração e equipe de TI dedicada.
+  A Abstergo Industries mantinha servidores físicos próprios para hospedar seu sistema de gestão de estoque, controle de vendas e a plataforma de e-commerce da farmácia. Esses servidores geravam custos elevados com manutenção, energia elétrica, refrigeração e equipe de TI.
 
-  Com a migração para o **Amazon EC2**, a empresa passou a utilizar instâncias sob demanda e instâncias reservadas, dimensionando os recursos computacionais de acordo com a necessidade real. Durante horários de pico (como promoções ou períodos sazonais de maior demanda por medicamentos), a capacidade é escalada automaticamente via **Auto Scaling Groups**. Nos períodos de baixa demanda, as instâncias são reduzidas, evitando gastos desnecessários.
+  Com a migração para o Amazon EC2, a empresa passou a utilizar instâncias sob demanda e instâncias reservadas, dimensionando os recursos computacionais de acordo com a necessidade real. Durante horários de pico (como promoções ou períodos sazonais de maior demanda por medicamentos), a capacidade é escalada automaticamente via Auto Scaling Groups. Nos períodos de baixa demanda, as instâncias são reduzidas, evitando gastos desnecessários.
 
-  **Redução de custos estimada:** Até **40%** em relação à manutenção dos servidores físicos, eliminando custos com hardware, espaço físico e equipe de infraestrutura local.
+  A redução de custos estimada é de até 40% em relação à manutenção dos servidores físicos, eliminando custos com hardware, espaço físico e equipe de infraestrutura local.
 
 ---
 
@@ -36,15 +36,15 @@ O projeto de implementação de ferramentas foi dividido em 3 etapas, cada uma c
 - **Nome da ferramenta:** Amazon S3
 - **Foco da ferramenta:** Armazenamento seguro e econômico de documentos, relatórios, notas fiscais e imagens de produtos.
 - **Descrição de caso de uso:**  
-  A farmácia Abstergo Industries gera diariamente um grande volume de documentos regulatórios, incluindo notas fiscais eletrônicas (NF-e), receitas médicas digitalizadas, laudos técnicos de medicamentos controlados, relatórios de auditoria da ANVISA e imagens dos produtos para o catálogo online.
+  A farmácia Abstergo Industries gera diariamente um grande volume de documentos regulatórios, incluindo notas fiscais eletrônicas, receitas médicas digitalizadas, laudos técnicos de medicamentos controlados, relatórios de auditoria da ANVISA e imagens dos produtos para o catálogo online.
 
-  Anteriormente, esses documentos eram armazenados em servidores de arquivos locais com backup em fitas magnéticas — um processo lento, caro e sujeito a falhas. Com a implementação do **Amazon S3**, toda a documentação passou a ser armazenada em buckets organizados por categoria, com políticas de ciclo de vida configuradas:
+  Anteriormente, esses documentos eram armazenados em servidores de arquivos locais com backup, um processo lento, caro e sujeito a falhas. Com a implementação do Amazon S3, toda a documentação passou a ser armazenada em buckets organizados por categoria, com políticas de ciclo de vida configuradas:
 
   - **S3 Standard:** para documentos acessados frequentemente (últimos 30 dias).
   - **S3 Infrequent Access (IA):** para documentos com acesso esporádico (30-90 dias).
   - **S3 Glacier:** para arquivamento de longo prazo de documentos fiscais (obrigatório manter por 5 anos conforme legislação).
 
-  **Redução de custos estimada:** Até **60%** em armazenamento, com a eliminação de servidores de arquivos locais e custos com mídias de backup físico.
+  A redução de custos estimada é de até 60% em armazenamento, com a eliminação de servidores de arquivos locais e custos com mídias de backup físico.
 
 ---
 
@@ -55,7 +55,7 @@ O projeto de implementação de ferramentas foi dividido em 3 etapas, cada uma c
 - **Descrição de caso de uso:**  
   O sistema de gestão da Abstergo Industries utiliza um banco de dados relacional que armazena informações críticas: cadastro de clientes, histórico de prescrições, controle de estoque de medicamentos (incluindo lotes, validades e medicamentos controlados), registros de vendas e dados financeiros.
 
-  O banco de dados era mantido em um servidor dedicado on-premises, exigindo um DBA (Administrador de Banco de Dados) em tempo integral para gerenciar backups, atualizações de segurança, tuning de performance e recuperação em caso de falhas.
+  O banco de dados era mantido em um servidor local dedicado, exigindo um DBA (Administrador de Banco de Dados) em tempo integral para gerenciar backups, atualizações de segurança, tuning de performance e recuperação em caso de falhas.
 
   Com a migração para o **Amazon RDS** (utilizando o engine MySQL), a empresa passou a contar com:
 
@@ -65,13 +65,13 @@ O projeto de implementação de ferramentas foi dividido em 3 etapas, cada uma c
   - **Patches de segurança automáticos**, reduzindo riscos de vulnerabilidades.
   - **Monitoramento integrado** via Amazon CloudWatch com alertas automáticos.
 
-  **Redução de custos estimada:** Até **35%** em relação ao modelo anterior, considerando a eliminação do servidor dedicado e a redução de horas do DBA, que agora pode focar em otimizações estratégicas ao invés de tarefas operacionais.
+  A redução de custos estimada é de até **35%** em relação ao modelo anterior, considerando a eliminação do servidor dedicado e a redução de horas do DBA, que agora pode focar em otimizações estratégicas ao invés de tarefas operacionais.
 
 ---
 
 ## Conclusão
 
-A implementação de ferramentas na empresa **Abstergo Industries** tem como esperado os seguintes benefícios:
+A implementação de ferramentas na empresa Abstergo Industries tem como esperado os seguintes benefícios:
 
 - **Redução de custos operacionais** com infraestrutura de TI em até 45% na média geral.
 - **Maior escalabilidade** para atender picos de demanda sem investimento prévio em hardware.
@@ -99,7 +99,7 @@ O que aumentará a eficiência e a produtividade da empresa. Recomenda-se a cont
 
 ---
 
-**Assinatura do Responsável pelo Projeto:**
+Assinatura do Responsável pelo Projeto:
 
-**Guilherme**  
+Guilherme Santos
 Abstergo Industries — Projeto de Migração para AWS
